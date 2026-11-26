@@ -1,5 +1,17 @@
 [
   {
+    "id": "INQ-MWXJMRN3-574",
+    "type": "quote_inquiry",
+    "name": "Automated Test Client",
+    "email": "test@example.com",
+    "phone": "+677 7799999",
+    "service": "Land UXO Clearance",
+    "location": "Honiara Test Plot",
+    "message": "Automated test inquiry for SIBAC verification suite.",
+    "status": "Pending Review",
+    "submittedAt": "2026-11-26T12:43:23.631Z"
+  },
+  {
     "id": "INQ-MWXHU576-67",
     "type": "quote_inquiry",
     "name": "Automated Test Client",

@@ -1,5 +1,16 @@
 [
   {
+    "id": "UXO-003636",
+    "type": "emergency_report",
+    "location": "LAT -9.4288, LNG 159.9880, Test Field",
+    "reporterName": "Test Reporter",
+    "reporterPhone": "7788112",
+    "description": "Found suspected mortar casing during test drill.",
+    "threatLevel": "High",
+    "status": "Dispatched",
+    "reportedAt": "2026-11-26T12:43:23.636Z"
+  },
+  {
     "id": "UXO-988568",
     "type": "emergency_report",
     "location": "LAT -9.4288, LNG 159.9880, Test Field",

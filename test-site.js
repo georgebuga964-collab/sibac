@@ -89,11 +89,11 @@ htmlFiles.forEach(file => {
 
 // 4. Test Server & API Endpoints
 async function testServer() {
-  process.env.PORT = 3456;
   const app = require('./server.js');
+  const server = app.listen(3456);
 
-  // Wait 600ms for server to bind
-  await new Promise(r => setTimeout(r, 600));
+  // Wait 200ms for server to bind
+  await new Promise(r => setTimeout(r, 200));
 
   function request(method, pathUrl, postData) {
     return new Promise((resolve, reject) => {
@@ -183,10 +183,12 @@ async function testServer() {
     assert(notFoundRes.body.includes('UNCLEARED SECTOR'), 'Custom 404 page returned');
 
     console.log(`\n--- TEST SUITE COMPLETE: ${passCount} Passed, ${failCount} Failed ---`);
-    process.exit(failCount > 0 ? 1 : 0);
+    server.close(() => {
+      process.exit(failCount > 0 ? 1 : 0);
+    });
   } catch (err) {
     console.error('Server test error:', err);
-    process.exit(1);
+    server.close(() => process.exit(1));
   }
 }
 

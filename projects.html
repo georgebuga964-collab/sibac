@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects & Operations | SIBAC - Solomon Islands Battle Area Clearance</title>
+  
+  <meta name="description" content="Explore SIBAC's proven track record of Battle Area Clearance operations across the Solomon Islands: highway expansions, deep wharf developments, airfield corridors, and deep wreck remediation.">
+  <meta name="keywords" content="SIBAC projects, battle area clearance case studies, UXO clearance Guadalcanal, Honiara wharf UXO, Solomon Islands UXO projects">
+  <meta name="robots" content="index, follow">
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-icon.svg">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#070F1E', 900: '#0B192C', 800: '#112239', 700: '#162B48' },
+            amber: { 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706', 700: '#B45309' },
+            cyan: { 400: '#38BDF8', 500: '#0EA5E9', 600: '#0284C7' }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-navy-950 text-slate-100 flex flex-col min-h-screen">
+
+  <!-- TOP EMERGENCY BANNER -->
+  <aside class="bg-amber-600 text-slate-950 text-xs py-2 px-4 font-semibold tracking-wide border-b border-amber-500/30">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-600 animate-ping"></span>
+        <span class="font-bold tracking-wider uppercase text-slate-950">24/7 WW2 UXO Discovery Hotline:</span>
+        <a href="tel:+6777798397" class="underline font-bold hover:text-black transition">(+677) 7798397</a> / 
+        <a href="tel:+6777417013" class="underline font-bold hover:text-black transition">7417013</a> / 
+        <a href="tel:+6777604674" class="underline font-bold hover:text-black transition">7604674</a>
+      </div>
+      <div class="flex items-center gap-3 text-[11px]">
+        <span class="bg-slate-950/20 px-2 py-0.5 rounded text-slate-900 font-mono font-bold">IMAS EOD Level 2 &amp; 3 Certified</span>
+        <span class="hidden md:inline">•</span>
+        <span class="hidden md:inline">Registered Oct 2017 • Lungga, Honiara</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header id="main-header" class="sticky top-0 z-40 bg-navy-950/90 backdrop-blur-md border-b border-slate-800 transition-all duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="assets/images/logo.svg" alt="SIBAC Logo" class="h-12 w-auto sm:h-14">
+        </a>
+
+        <nav class="hidden lg:flex items-center space-x-1" aria-label="Main Navigation">
+          <a href="index.html" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 rounded-md transition">Home</a>
+          <a href="about.html" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 rounded-md transition">About Us</a>
+          <a href="services.html" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 rounded-md transition">Services</a>
+          <a href="equipment.html" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 rounded-md transition">Equipment &amp; Tech</a>
+          <a href="projects.html" class="px-3 py-2 text-sm font-semibold text-amber-400 bg-amber-500/10 rounded-md" aria-current="page">Projects</a>
+          <a href="uxo-guide.html" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 rounded-md transition">UXO Safety Guide</a>
+          <a href="contact.html" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 rounded-md transition">Contact</a>
+        </nav>
+
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="contact.html#emergency-uxo" class="btn-danger px-3.5 py-2 text-xs font-bold rounded-lg flex items-center gap-1.5 shadow-md shadow-red-950">
+            Report UXO
+          </a>
+          <a href="services.html#estimator" class="btn-primary px-4 py-2 text-xs font-bold rounded-lg shadow-md">
+            Clearance Quote
+          </a>
+        </div>
+
+        <div class="lg:hidden flex items-center gap-2">
+          <button id="mobile-menu-btn" type="button" class="p-2 rounded-md text-slate-400 hover:text-white hover:bg-navy-800 focus:outline-none" aria-label="Toggle navigation menu">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy-900/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-3 pb-6">
+      <div class="flex justify-between items-center pb-3 border-b border-slate-800 mb-3">
+        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Navigation Menu</span>
+        <button id="close-mobile-menu" class="text-slate-400 hover:text-white text-sm font-semibold">✕ Close</button>
+      </div>
+      <nav class="flex flex-col space-y-2">
+        <a href="index.html" class="px-3 py-2 text-base font-medium text-slate-300 hover:bg-navy-800 rounded-md">Home</a>
+        <a href="about.html" class="px-3 py-2 text-base font-medium text-slate-300 hover:bg-navy-800 rounded-md">About Us</a>
+        <a href="services.html" class="px-3 py-2 text-base font-medium text-slate-300 hover:bg-navy-800 rounded-md">Services</a>
+        <a href="equipment.html" class="px-3 py-2 text-base font-medium text-slate-300 hover:bg-navy-800 rounded-md">Equipment &amp; Tech</a>
+        <a href="projects.html" class="px-3 py-2 text-base font-semibold text-amber-400 bg-navy-800 rounded-md">Projects</a>
+        <a href="uxo-guide.html" class="px-3 py-2 text-base font-medium text-slate-300 hover:bg-navy-800 rounded-md">UXO Identification</a>
+        <a href="contact.html" class="px-3 py-2 text-base font-medium text-slate-300 hover:bg-navy-800 rounded-md">Contact SIBAC</a>
+      </nav>
+      <div class="mt-5 pt-4 border-t border-slate-800 flex flex-col gap-2">
+        <a href="contact.html#emergency-uxo" class="btn-danger w-full py-2.5 text-center rounded-lg text-sm font-bold">
+          ⚠️ Report Suspected UXO Discovery
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    
+    <!-- PAGE HERO -->
+    <section class="py-16 bg-navy-900 border-b border-slate-800 radar-sweep-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-imas text-xs font-bold uppercase tracking-wider">
+          Field Portfolio &amp; Case Studies
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-white">Operations &amp; Clearance Projects</h1>
+        <p class="text-slate-300 max-w-3xl mx-auto text-base sm:text-lg leading-relaxed">
+          From high-traffic civil highways and airport corridors to deep marine port developments and coral reef reserves, SIBAC delivers verified safety.
+        </p>
+      </div>
+    </section>
+
+    <!-- FILTER BUTTONS -->
+    <section class="py-8 bg-navy-950 border-b border-slate-800 sticky top-20 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-center flex-wrap gap-2 text-xs">
+          <button class="filter-btn active px-4 py-2 rounded-lg font-bold bg-amber-500 text-slate-950 transition" data-filter="all">
+            All Operations (6)
+          </button>
+          <button class="filter-btn px-4 py-2 rounded-lg font-medium bg-navy-900 text-slate-300 hover:text-white border border-slate-700 transition" data-filter="land">
+            Land Infrastructure (2)
+          </button>
+          <button class="filter-btn px-4 py-2 rounded-lg font-medium bg-navy-900 text-slate-300 hover:text-white border border-slate-700 transition" data-filter="marine">
+            Marine &amp; Wharf (2)
+          </button>
+          <button class="filter-btn px-4 py-2 rounded-lg font-medium bg-navy-900 text-slate-300 hover:text-white border border-slate-700 transition" data-filter="utilities">
+            Utilities &amp; Telecom (1)
+          </button>
+          <button class="filter-btn px-4 py-2 rounded-lg font-medium bg-navy-900 text-slate-300 hover:text-white border border-slate-700 transition" data-filter="research">
+            Salvage &amp; Research (1)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS GRID -->
+    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Project 1: Guadalcanal Highway Road Expansion -->
+        <article class="project-card tactical-card rounded-2xl overflow-hidden border border-slate-700/80 flex flex-col justify-between"
+          data-category="land"
+          data-title="Guadalcanal East Highway Expansion Corridor"
+          data-category-label="Land Infrastructure & Civil Roads"
+          data-location="East Guadalcanal, Solomon Islands"
+          data-description="Systematic Battle Area Clearance of an 18-kilometer road widening and drainage culvert corridor. Deployed Ebinger 740 Large-Loop along the right-of-way to scan down to 3.5m depth, locating multiple deeply buried WW2 155mm US artillery projectiles and Japanese mortar caches. All munitions safely excavated and disposed of under IMAS Level 3 standards with zero downtime for road workers."
+          data-equipment="Ebinger 740 Large-Loop & 2x Ebinger PIDD Pinpointers"
+          data-munitions="14x 155mm Artillery Shells, 22x Type 89 Knee Mortars, 1x 250lb Aerial Bomb"
+          data-outcome="100% Cleared to 3.5m Depth. Full IMAS QA Clearance Certificate Issued. Zero Incidents.">
+          
+          <div class="relative h-48 overflow-hidden bg-navy-900">
+            <img src="assets/images/sibac-field-operation-1.jpg" alt="SIBAC operations road clearance Guadalcanal" class="w-full h-full object-cover">
+            <div class="absolute top-3 left-3 bg-navy-950/80 backdrop-blur-md px-2.5 py-1 rounded text-[11px] font-mono text-amber-400 font-bold border border-amber-500/30">
+              Land Infrastructure
+            </div>
+            <div class="absolute bottom-3 right-3 bg-emerald-950/80 px-2 py-0.5 rounded text-[10px] font-mono text-emerald-400 font-bold border border-emerald-500/40">
+              100% Safe Certified
+            </div>
+          </div>
+
+          <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-[11px] text-slate-400 font-mono">East Guadalcanal Corridor</span>
+              <h3 class="text-lg font-bold text-white mt-1">Guadalcanal East Highway Expansion</h3>
+              <p class="text-xs text-slate-300 mt-2 line-clamp-3">
+                Full 18km linear sub-surface scanning of roadway, bridge abutments, and culvert crossings utilizing the Southern-Hemisphere tuned Ebinger 740 Large-Loop.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 text-xs space-y-1.5 text-slate-400">
+              <p><strong class="text-slate-200">Equipment:</strong> Ebinger 740 Large-Loop (6m)</p>
+              <p><strong class="text-slate-200">Munitions:</strong> 155mm artillery, Type 89 mortars</p>
+            </div>
+
+            <button class="open-project-modal btn-primary w-full py-2.5 rounded-lg text-xs font-bold text-center mt-2">
+              Inspect Case Study Details →
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 2: Deep Port & Jetty Piling Clearance -->
+        <article class="project-card tactical-card tactical-card-cyan rounded-2xl overflow-hidden border border-slate-700/80 flex flex-col justify-between"
+          data-category="marine"
+          data-title="Honiara Deep Water Port Terminal Expansion"
+          data-category-label="Maritime & Wharf Development"
+          data-location="Point Cruz Harbor, Honiara, Solomon Islands"
+          data-description="Pre-construction underwater seabed assessment and magnetic borehole scanning for deep steel pile driving. Operating in heavy marine silt at depths of 12 to 24 meters of water, the SIBAC diving unit deployed the submersible Magnex 120 detector to proof 48 pile locations. Identified and neutralized 3 submerged naval projectiles, preventing disastrous impact with heavy hydraulic pile-driving hammers."
+          data-equipment="Magnex 120 Submersible Detector, Commercial Diver Rig & Surface Comm"
+          data-munitions="3x Submerged 8-inch Naval Projectiles, 1x Unexploded WW2 Torpedo Section"
+          data-outcome="Zero Damage to Piling Rigs. Complete Port Berth Safety Sign-off.">
+          
+          <div class="relative h-48 overflow-hidden bg-navy-900">
+            <img src="assets/images/sibac-field-operation-2.jpg" alt="SIBAC underwater operations port clearance" class="w-full h-full object-cover">
+            <div class="absolute top-3 left-3 bg-navy-950/80 backdrop-blur-md px-2.5 py-1 rounded text-[11px] font-mono text-cyan-400 font-bold border border-cyan-500/30">
+              Maritime &amp; Wharf
+            </div>
+            <div class="absolute bottom-3 right-3 bg-emerald-950/80 px-2 py-0.5 rounded text-[10px] font-mono text-emerald-400 font-bold border border-emerald-500/40">
+              Completed
+            </div>
+          </div>
+
+          <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-[11px] text-slate-400 font-mono">Point Cruz Harbor, Honiara</span>
+              <h3 class="text-lg font-bold text-white mt-1">Deep Water Port Terminal Wharf Clearance</h3>
+              <p class="text-xs text-slate-300 mt-2 line-clamp-3">
+                Underwater magnetometer proofing for 48 pile driving locations in silted harbor conditions, removing heavy naval projectiles before piling commencement.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 text-xs space-y-1.5 text-slate-400">
+              <p><strong class="text-slate-200">Equipment:</strong> Magnex 120 Submersible Detector</p>
+              <p><strong class="text-slate-200">Munitions:</strong> 8-inch naval ordnance &amp; torpedo relics</p>
+            </div>
+
+            <button class="open-project-modal btn-primary w-full py-2.5 rounded-lg text-xs font-bold text-center mt-2">
+              Inspect Case Study Details →
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 3: Henderson Airfield Perimeter Corridor -->
+        <article class="project-card tactical-card rounded-2xl overflow-hidden border border-slate-700/80 flex flex-col justify-between"
+          data-category="land"
+          data-title="International Airfield Runway Extension & Apron Clearance"
+          data-category-label="Aviation Infrastructure"
+          data-location="Henderson Airfield Precinct, Guadalcanal"
+          data-description="Comprehensive clearance of 120,000 square meters of runway safety buffer zones and new taxiway sub-base. Historical bombing records identified intense 1942 naval bombardment strikes. SIBAC utilized systematic GPS grid lines with the Ebinger 740 Large-Loop to clear the land down to 5 meters, successfully retrieving an unexploded US 500lb aircraft bomb and multiple mortar clusters."
+          data-equipment="Ebinger 740 Large Loop (1.5x1m), Differential GPS Rover, Ebinger PIDD"
+          data-munitions="1x US 500lb General Purpose Bomb, 8x 60mm Mortars, 4x 75mm Artillery Rounds"
+          data-outcome="Civil Aviation Authority Certified. Zero Flight Delays. Total Remediation.">
+          
+          <div class="relative h-48 overflow-hidden bg-navy-900">
+            <img src="assets/images/sibac-field-operation-1.jpg" alt="Airfield UXO clearance" class="w-full h-full object-cover">
+            <div class="absolute top-3 left-3 bg-navy-950/80 backdrop-blur-md px-2.5 py-1 rounded text-[11px] font-mono text-amber-400 font-bold border border-amber-500/30">
+              Aviation Sector
+            </div>
+            <div class="absolute bottom-3 right-3 bg-emerald-950/80 px-2 py-0.5 rounded text-[10px] font-mono text-emerald-400 font-bold border border-emerald-500/40">
+              IMAS Level 3 Certified
+            </div>
+          </div>
+
+          <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-[11px] text-slate-400 font-mono">Henderson Airfield Precinct</span>
+              <h3 class="text-lg font-bold text-white mt-1">Airfield Runway Extension &amp; Buffer Zone</h3>
+              <p class="text-xs text-slate-300 mt-2 line-clamp-3">
+                120,000 m² high-density scanning along historic airfield perimeter, isolating a buried 500lb aerial bomb and ordnance clusters without disrupting active flights.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 text-xs space-y-1.5 text-slate-400">
+              <p><strong class="text-slate-200">Equipment:</strong> Ebinger 740 Large-Loop &amp; GPS</p>
+              <p><strong class="text-slate-200">Munitions:</strong> US 500lb GP Bomb, 75mm artillery</p>
+            </div>
+
+            <button class="open-project-modal btn-primary w-full py-2.5 rounded-lg text-xs font-bold text-center mt-2">
+              Inspect Case Study Details →
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 4: Submarine & Terrestrial Fiber Optic Corridor -->
+        <article class="project-card tactical-card rounded-2xl overflow-hidden border border-slate-700/80 flex flex-col justify-between"
+          data-category="utilities"
+          data-title="National Fiber Optic Cable Landing & Terrestrial Trench Route"
+          data-category-label="Telecommunications & Utilities"
+          data-location="Guadalcanal to Tulagi Cable Route"
+          data-description="Pre-trenching UXO assessment for national undersea and overland high-speed fiber optic cables. Required continuous dual-medium clearance: marine divers cleared the beach landing approach while land teams cleared 45km of road trenching. Prevented fiber cable severance and safeguarded excavator operators throughout the cable laying phase."
+          data-equipment="Magnex 120 (Seabed) & Ebinger PIDD Pinpointers (Trenching)"
+          data-munitions="5x Japanese Type 97 Grenades, 2x 105mm High Explosive Shells"
+          data-outcome="100% Trench Safety Compliance. Telecom Infrastructure Landed On Schedule.">
+          
+          <div class="relative h-48 overflow-hidden bg-navy-900">
+            <img src="assets/images/sibac-field-operation-2.jpg" alt="Fiber optic corridor clearance" class="w-full h-full object-cover">
+            <div class="absolute top-3 left-3 bg-navy-950/80 backdrop-blur-md px-2.5 py-1 rounded text-[11px] font-mono text-emerald-400 font-bold border border-emerald-500/30">
+              Utilities &amp; Telecom
+            </div>
+            <div class="absolute bottom-3 right-3 bg-emerald-950/80 px-2 py-0.5 rounded text-[10px] font-mono text-emerald-400 font-bold border border-emerald-500/40">
+              Completed
+            </div>
+          </div>
+
+          <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-[11px] text-slate-400 font-mono">Cross-Island Utility Line</span>
+              <h3 class="text-lg font-bold text-white mt-1">National Fiber Optic Landing &amp; Trenching</h3>
+              <p class="text-xs text-slate-300 mt-2 line-clamp-3">
+                Seamless beach-to-inland corridor clearance for critical telecommunications fiber, sweeping both marine landfall channels and 45km of roadside trench routes.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 text-xs space-y-1.5 text-slate-400">
+              <p><strong class="text-slate-200">Equipment:</strong> Magnex 120 &amp; Dual PIDDs</p>
+              <p><strong class="text-slate-200">Munitions:</strong> Japanese Type 97 Grenades, 105mm shells</p>
+            </div>
+
+            <button class="open-project-modal btn-primary w-full py-2.5 rounded-lg text-xs font-bold text-center mt-2">
+              Inspect Case Study Details →
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 5: Coral Reef Resort & Ecotourism Dive Site Clearance -->
+        <article class="project-card tactical-card tactical-card-cyan rounded-2xl overflow-hidden border border-slate-700/80 flex flex-col justify-between"
+          data-category="marine"
+          data-title="Ironbottom Sound Ecotourism Dive Reef Clearance"
+          data-category-label="Marine Tourism & Conservation"
+          data-location="Florida Islands / Tulagi Reefs"
+          data-description="Marine survey of a premier scuba dive site adjacent to a sunken WW2 transport wreck. SIBAC commercial divers mapped hazardous deteriorating depth charges and unstable propellant cartridges tangled in live coral, coordinating safe neutralisation that preserved pristine reef structures for ongoing tourism."
+          data-equipment="Magnex 120 Submersible Magnetometer & High-Definition Underwater Video"
+          data-munitions="2x Unstable Depth Charges, 30+ 20mm Anti-Aircraft Ammo Belts"
+          data-outcome="Zero Coral Damage. Dive Site Declared Safe for International Tourists.">
+          
+          <div class="relative h-48 overflow-hidden bg-navy-900">
+            <img src="assets/images/sibac-field-operation-2.jpg" alt="Dive site reef UXO clearance" class="w-full h-full object-cover">
+            <div class="absolute top-3 left-3 bg-navy-950/80 backdrop-blur-md px-2.5 py-1 rounded text-[11px] font-mono text-cyan-400 font-bold border border-cyan-500/30">
+              Marine Tourism
+            </div>
+            <div class="absolute bottom-3 right-3 bg-emerald-950/80 px-2 py-0.5 rounded text-[10px] font-mono text-emerald-400 font-bold border border-emerald-500/40">
+              Eco-Safe
+            </div>
+          </div>
+
+          <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-[11px] text-slate-400 font-mono">Tulagi &amp; Florida Islands</span>
+              <h3 class="text-lg font-bold text-white mt-1">Ecotourism Dive Reef &amp; Wreck Proofing</h3>
+              <p class="text-xs text-slate-300 mt-2 line-clamp-3">
+                Non-destructive underwater magnetometer sweep around sensitive coral heads and dive wrecks, removing volatile WW2 depth charges while protecting marine life.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 text-xs space-y-1.5 text-slate-400">
+              <p><strong class="text-slate-200">Equipment:</strong> Magnex 120 Diving Rig</p>
+              <p><strong class="text-slate-200">Munitions:</strong> Depth charges &amp; 20mm naval munitions</p>
+            </div>
+
+            <button class="open-project-modal btn-primary w-full py-2.5 rounded-lg text-xs font-bold text-center mt-2">
+              Inspect Case Study Details →
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 6: Commercial Ship Anchor Salvage & Hull Survey -->
+        <article class="project-card tactical-card rounded-2xl overflow-hidden border border-slate-700/80 flex flex-col justify-between"
+          data-category="research"
+          data-title="Commercial Freight Ship Anchor & Chain Deep Marine Recovery"
+          data-category-label="Marine Salvage & Hull Assessment"
+          data-location="Honiara Harbor Anchorage"
+          data-description="Emergency salvage mission to locate and recover a 4.5-tonne commercial ship anchor and 120-meter chain lost in 35-meter deep silty waters of Honiara Anchorage. Utilizing the Magnex 120 and acoustic pingers, SIBAC divers pinpointed the sunken tackle within 6 hours, rigged heavy lift slings, and safely recovered the asset for the shipping operator."
+          data-equipment="Magnex 120 Submersible Detector & Heavy Salvage Lift Bags"
+          data-munitions="N/A (Marine Salvage & Hull Clearance)"
+          data-outcome="100% Asset Recovery. Commercial Freight Ship Resumed Sail Without Cargo Delay.">
+          
+          <div class="relative h-48 overflow-hidden bg-navy-900">
+            <img src="assets/images/sibac-field-operation-1.jpg" alt="Marine salvage anchor recovery" class="w-full h-full object-cover">
+            <div class="absolute top-3 left-3 bg-navy-950/80 backdrop-blur-md px-2.5 py-1 rounded text-[11px] font-mono text-purple-400 font-bold border border-purple-500/30">
+              Marine Salvage
+            </div>
+            <div class="absolute bottom-3 right-3 bg-emerald-950/80 px-2 py-0.5 rounded text-[10px] font-mono text-emerald-400 font-bold border border-emerald-500/40">
+              Recovered
+            </div>
+          </div>
+
+          <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-[11px] text-slate-400 font-mono">Honiara Deep Anchorage</span>
+              <h3 class="text-lg font-bold text-white mt-1">Deep Sea Ship Anchor &amp; Tackle Salvage</h3>
+              <p class="text-xs text-slate-300 mt-2 line-clamp-3">
+                Sub-aquatic magnetic search and recovery of a lost 4.5-tonne commercial ship anchor and 120m chain in heavy silt, saving tens of thousands in replacement costs.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 text-xs space-y-1.5 text-slate-400">
+              <p><strong class="text-slate-200">Equipment:</strong> Magnex 120 &amp; Lift Rigging</p>
+              <p><strong class="text-slate-200">Asset:</strong> 4.5-tonne commercial ship anchor</p>
+            </div>
+
+            <button class="open-project-modal btn-primary w-full py-2.5 rounded-lg text-xs font-bold text-center mt-2">
+              Inspect Case Study Details →
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PROJECT DETAILS MODAL -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/80 backdrop-blur-md p-4 overflow-y-auto">
+      <div class="tactical-card max-w-2xl w-full rounded-2xl border border-slate-700 p-6 sm:p-8 space-y-5 relative my-8">
+        
+        <button id="modal-close" class="absolute top-5 right-5 text-slate-400 hover:text-white text-lg font-bold p-1">
+          ✕
+        </button>
+
+        <div class="space-y-1">
+          <span id="modal-category" class="badge-imas text-xs px-2.5 py-0.5 rounded font-mono font-bold uppercase">Land Infrastructure</span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-white pt-1">Project Details</h3>
+          <p id="modal-location" class="text-xs text-slate-400 font-mono">Guadalcanal, Solomon Islands</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-navy-950 border border-slate-800 space-y-2">
+          <span class="text-xs font-bold text-amber-400 uppercase font-mono">Executive Summary</span>
+          <p id="modal-description" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div class="p-3 bg-navy-900 rounded-lg border border-slate-800">
+            <span class="text-slate-400 font-mono block mb-1">EQUIPMENT DEPLOYED:</span>
+            <p id="modal-equipment" class="font-bold text-cyan-300"></p>
+          </div>
+          <div class="p-3 bg-navy-900 rounded-lg border border-slate-800">
+            <span class="text-slate-400 font-mono block mb-1">MUNITIONS NEUTRALIZED:</span>
+            <p id="modal-munitions" class="font-bold text-amber-300"></p>
+          </div>
+        </div>
+
+        <div class="p-3 bg-emerald-950/50 border border-emerald-500/40 rounded-lg text-xs">
+          <span class="text-emerald-400 font-bold block mb-0.5 font-mono">SAFETY OUTCOME &amp; CERTIFICATION:</span>
+          <p id="modal-safety" class="text-slate-200"></p>
+        </div>
+
+        <div class="pt-4 border-t border-slate-800 flex justify-end gap-3">
+          <button data-close-modal="project-modal" class="px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white border border-slate-700 rounded-lg">
+            Close Viewer
+          </button>
+          <a href="contact.html" class="btn-primary px-5 py-2 text-xs font-bold rounded-lg">
+            Request Similar Clearance
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-950 border-t border-slate-800 text-slate-400 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div class="space-y-4">
+          <img src="assets/images/logo.svg" alt="SIBAC Logo" class="h-10 w-auto">
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Solomon Islands Battle Area Clearance (S.I.B.A.C). Registered October 2017 in Lungga, Honiara. Internationally certified IMAS EOD Level 2 &amp; 3 clearance operators.
+          </p>
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider font-heading">Navigation</h4>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="hover:text-amber-400 transition">Home</a></li>
+            <li><a href="about.html" class="hover:text-amber-400 transition">About SIBAC</a></li>
+            <li><a href="services.html" class="hover:text-amber-400 transition">Services</a></li>
+            <li><a href="equipment.html" class="hover:text-amber-400 transition">Equipment &amp; Tech</a></li>
+            <li><a href="projects.html" class="text-amber-400 font-bold">Projects</a></li>
+            <li><a href="contact.html" class="hover:text-amber-400 transition">Contact</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider font-heading">Contact Details</h4>
+          <p class="text-xs text-slate-300">Lungga, Honiara, Solomon Islands</p>
+          <p class="text-xs text-slate-300">
+            Hotlines: <a href="tel:+6777798397" class="text-amber-400">(+677) 7798397</a> / 7417013 / 7604674
+          </p>
+          <p class="text-xs text-slate-300">
+            Email: <a href="mailto:sibac0589@gmail.com" class="text-amber-400">sibac0589@gmail.com</a>
+          </p>
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider font-heading">IMAS Standards</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Full compliance with International Mine Action Standards. 100% certified safety record across all operations.
+          </p>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+        <p>© 2017–2026 Solomon Islands Battle Area Clearance (S.I.B.A.C). All rights reserved.</p>
+        <p>Solomon Islands Registered Business • Lungga, Honiara</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 480" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#78350F" stop-opacity="0.8"/>
+      <stop offset="30%" stop-color="#451A03"/>
+      <stop offset="100%" stop-color="#1C1917"/>
+    </linearGradient>
+    <radialGradient id="deepPulse" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.6"/>
+      <stop offset="60%" stop-color="#0284C7" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0B192C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shallowPulse" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#EF4444" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Sky Area -->
+  <rect x="0" y="0" width="850" height="150" fill="url(#skyGrad)"/>
+
+  <!-- Surface Grass / Ground Line -->
+  <line x1="0" y1="150" x2="850" y2="150" stroke="#10B981" stroke-width="4"/>
+  <text x="30" y="140" fill="#94A3B8" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="12" letter-spacing="1">GROUND SURFACE (0.00m)</text>
+
+  <!-- Subsurface Strata -->
+  <rect x="0" y="152" width="850" height="328" fill="url(#groundGrad)"/>
+
+  <!-- Depth Markers Grid -->
+  <g stroke="#475569" stroke-dasharray="4 4" stroke-width="1">
+    <line x1="0" y1="180" x2="850" y2="180"/>
+    <line x1="0" y1="240" x2="850" y2="240"/>
+    <line x1="0" y1="310" x2="850" y2="310"/>
+    <line x1="0" y1="390" x2="850" y2="390"/>
+    <line x1="0" y1="460" x2="850" y2="460"/>
+  </g>
+
+  <!-- Depth Labels Left Axis -->
+  <g fill="#94A3B8" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600">
+    <text x="20" y="184">-0.3m (1 ft) Shallow Boundary</text>
+    <text x="20" y="244">-1.5m (5 ft) Typical Mortar / Shell Depth</text>
+    <text x="20" y="314">-3.0m (10 ft) Heavy Artillery Bomb Crater</text>
+    <text x="20" y="394">-4.5m (15 ft) Aircraft Aerial Bomb Impact</text>
+    <text x="20" y="464">-6.0m (20 ft) SIBAC Ebinger 740 Maximum Penetration</text>
+  </g>
+
+  <!-- LEFT COLUMN: GENERAL PURPOSE SHALLOW SCANNERS (INSUFFICIENT) -->
+  <g transform="translate(180, 0)">
+    <!-- Column Header -->
+    <rect x="-80" y="15" width="220" height="42" rx="6" fill="#EF4444" fill-opacity="0.15" stroke="#EF4444" stroke-width="1.5"/>
+    <text x="30" y="32" fill="#EF4444" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="12" text-anchor="middle">GENERAL PURPOSE SCANNERS</text>
+    <text x="30" y="47" fill="#FCA5A5" font-family="'Inter', sans-serif" font-weight="600" font-size="10" text-anchor="middle">❌ NOT ACCEPTED FOR UXO/AXO</text>
+
+    <!-- Scanner Device Mockup -->
+    <circle cx="30" cy="130" r="18" stroke="#EF4444" stroke-width="3" fill="#1E293B"/>
+    <line x1="30" y1="130" x2="50" y2="75" stroke="#94A3B8" stroke-width="3"/>
+    
+    <!-- Shallow Penetration Arc -->
+    <path d="M-20 152 Q30 200 80 152 Z" fill="url(#shallowPulse)"/>
+    <line x1="-30" y1="180" x2="90" y2="180" stroke="#EF4444" stroke-width="2"/>
+    
+    <!-- Warning Box for Blind Zone -->
+    <rect x="-70" y="220" width="200" height="90" rx="6" fill="#7F1D1D" fill-opacity="0.7" stroke="#EF4444" stroke-width="1"/>
+    <text x="30" y="245" fill="#FCA5A5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="12" text-anchor="middle">BLIND ZONE</text>
+    <text x="30" y="265" fill="#FECACA" font-family="'Inter', sans-serif" font-size="10" text-anchor="middle">Cannot detect munitions</text>
+    <text x="30" y="280" fill="#FECACA" font-family="'Inter', sans-serif" font-size="10" text-anchor="middle">deeper than 30cm (1 foot)</text>
+    <text x="30" y="298" fill="#F87171" font-family="'Inter', sans-serif" font-weight="700" font-size="9" text-anchor="middle">EXTREME EXPLOSION RISK</text>
+  </g>
+
+  <!-- RIGHT COLUMN: SIBAC SPECIALIZED DEEP SCANNERS (CERTIFIED) -->
+  <g transform="translate(560, 0)">
+    <!-- Column Header -->
+    <rect x="-100" y="15" width="250" height="42" rx="6" fill="#10B981" fill-opacity="0.15" stroke="#10B981" stroke-width="1.5"/>
+    <text x="25" y="32" fill="#34D399" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="12" text-anchor="middle">SIBAC SPECIALIZED SCANNERS</text>
+    <text x="25" y="47" fill="#6EE7B7" font-family="'Inter', sans-serif" font-weight="600" font-size="10" text-anchor="middle">✔ EBINGER 740 / MAGNEX 120 (UP TO 6M)</text>
+
+    <!-- Large Loop Detector Mockup -->
+    <rect x="-35" y="125" width="120" height="20" rx="3" stroke="#F59E0B" stroke-width="3" fill="#0B192C"/>
+    <line x1="25" y1="125" x2="25" y2="70" stroke="#38BDF8" stroke-width="3"/>
+    
+    <!-- Deep Penetration Cone -->
+    <path d="M-60 152 L110 152 L160 460 L-110 460 Z" fill="url(#deepPulse)"/>
+    <line x1="-110" y1="460" x2="160" y2="460" stroke="#38BDF8" stroke-width="2"/>
+
+    <!-- Detected UXO Graphic (WW2 Aerial Bomb at -3.8m) -->
+    <g transform="translate(25, 360)">
+      <!-- Bomb Body -->
+      <path d="M-22 0 C-22 -8 22 -8 22 0 L20 45 C15 55 -15 55 -20 45 Z" fill="#475569" stroke="#F59E0B" stroke-width="2"/>
+      <path d="M-12 45 L-12 60 M12 45 L12 60 M0 45 L0 60" stroke="#F59E0B" stroke-width="2"/>
+      <!-- Target Lock Reticle -->
+      <circle cx="0" cy="20" r="32" stroke="#EF4444" stroke-width="2" stroke-dasharray="6 3"/>
+      <line x1="-38" y1="20" x2="38" y2="20" stroke="#EF4444" stroke-width="1.5"/>
+      <line x1="0" y1="-18" x2="0" y2="58" stroke="#EF4444" stroke-width="1.5"/>
+      <rect x="42" y="5" width="140" height="32" rx="4" fill="#0B192C" stroke="#38BDF8" stroke-width="1"/>
+      <text x="50" y="20" fill="#38BDF8" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="10">DETECTED: WW2 US 500lb</text>
+      <text x="50" y="31" fill="#F59E0B" font-family="'Inter', sans-serif" font-weight="600" font-size="9">Depth: 3.8m | Signal: High</text>
+    </g>
+
+    <!-- Surface Pinpoint Callout -->
+    <g transform="translate(25, 195)">
+      <circle cx="0" cy="0" r="10" fill="#F59E0B" fill-opacity="0.3" stroke="#F59E0B" stroke-width="1.5"/>
+      <text x="20" y="4" fill="#FCD34D" font-family="'Inter', sans-serif" font-size="10">Surface &amp; Deep Full Spectrum Coverage</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WW2 UXO Identification & Safety Guide | SIBAC Solomon Islands</title>
+  
+  <meta name="description" content="Public safety and identification guide for World War 2 unexploded ordnance (UXO/AXO) in the Solomon Islands. US and Japanese aerial bombs, artillery, mortars, and naval ordnance. Learn the Recognize, Retreat, Report protocol.">
+  <meta name="keywords" content="Solomon Islands UXO guide, WW2 bombs Solomon Islands, unexploded ordnance safety, Japanese Type 89 mortar, US 500lb bomb Guadalcanal, UXO hotline">
+  <meta name="robots" content="index, follow">
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-icon.svg">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#070F1E', 900: '#0B192C', 800: '#112239', 700: '#162B48' },
+            amber: { 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706', 700: '#B45309' },
+            cyan: { 400: '#38BDF8', 500: '#0EA5E9', 600: '#0284C7' }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-navy-950 text-slate-100 flex flex-col min-h-screen">
+
+  <!-- TOP EMERGENCY BANNER -->
+  <aside class="bg-amber-600 text-slate-950 text-xs py-2 px-4 font-semibold tracking-wide border-b border-amber-500/30">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-600 animate-ping"></span>
+        <span class="font-bold tracking-wider uppercase text-slate-950">24/7 WW2 UXO Discovery Hotline:</span>
+        <a href="tel:+6777798397" class="underline font-bold hover:text-black transition">(+677) 7798397</a> / 
+        <a href="tel:+6777417013" class="underline font-bold hover:text-black transition">7417013</a> / 
+        <a href="tel:+6777604674" class="underline font-bold hover:text-black transition">7604674</a>
+      </div>
+      <div class="flex items-center gap-3 text-[11px]">
+        <span class="bg-slate-950/20 px-2 py-0.5 rounded text-slate-900 font-mono font-bold">IMAS EOD Level 2 &amp; 3 Certified</span>
+        <span class="hidden md:inline">•</span>
+        <span class="hidden md:inline">Registered Oct 2017 • Lungga, Honiara</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header id="main-header" class="sticky top-0 z-40 bg-navy-950/90 backdrop-blur-md border-b border-slate-800 transition-all duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="assets/images/logo.svg" alt="SIBAC Logo" class="h-12 w-auto sm:h-14">
+        </a>
+
+        <nav class="hidden lg:flex items-center space-x-1" aria-label="Main Navigation">
+          <a href="index.html" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 rounded-md transition">Home</a>
+          <a href="about.html" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 rounded-md transition">About Us</a>
+          <a href="services.html" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 rounded-md transition">Services</a>
+          <a href="equipment.html" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 rounded-md transition">Equipment &amp; Tech</a>
+          <a href="projects.html" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 rounded-md transition">Projects</a>
+          <a href="uxo-guide.html" class="px-3 py-2 text-sm font-semibold text-amber-400 bg-amber-500/10 rounded-md" aria-current="page">UXO Safety Guide</a>
+          <a href="contact.html" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 rounded-md transition">Contact</a>
+        </nav>
+
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="contact.html#emergency-uxo" class="btn-danger px-3.5 py-2 text-xs font-bold rounded-lg flex items-center gap-1.5 shadow-md shadow-red-950">
+            Report UXO
+          </a>
+          <a href="services.html#estimator" class="btn-primary px-4 py-2 text-xs font-bold rounded-lg shadow-md">
+            Clearance Quote
+          </a>
+        </div>
+
+        <div class="lg:hidden flex items-center gap-2">
+          <button id="mobile-menu-btn" type="button" class="p-2 rounded-md text-slate-400 hover:text-white hover:bg-navy-800 focus:outline-none" aria-label="Toggle navigation menu">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy-900/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-3 pb-6">
+      <div class="flex justify-between items-center pb-3 border-b border-slate-800 mb-3">
+        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Navigation Menu</span>
+        <button id="close-mobile-menu" class="text-slate-400 hover:text-white text-sm font-semibold">✕ Close</button>
+      </div>
+      <nav class="flex flex-col space-y-2">
+        <a href="index.html" class="px-3 py-2 text-base font-medium text-slate-300 hover:bg-navy-800 rounded-md">Home</a>
+        <a href="about.html" class="px-3 py-2 text-base font-medium text-slate-300 hover:bg-navy-800 rounded-md">About Us</a>
+        <a href="services.html" class="px-3 py-2 text-base font-medium text-slate-300 hover:bg-navy-800 rounded-md">Services</a>
+        <a href="equipment.html" class="px-3 py-2 text-base font-medium text-slate-300 hover:bg-navy-800 rounded-md">Equipment &amp; Tech</a>
+        <a href="projects.html" class="px-3 py-2 text-base font-medium text-slate-300 hover:bg-navy-800 rounded-md">Projects</a>
+        <a href="uxo-guide.html" class="px-3 py-2 text-base font-semibold text-amber-400 bg-navy-800 rounded-md">UXO Identification</a>
+        <a href="contact.html" class="px-3 py-2 text-base font-medium text-slate-300 hover:bg-navy-800 rounded-md">Contact SIBAC</a>
+      </nav>
+      <div class="mt-5 pt-4 border-t border-slate-800 flex flex-col gap-2">
+        <a href="contact.html#emergency-uxo" class="btn-danger w-full py-2.5 text-center rounded-lg text-sm font-bold">
+          ⚠️ Report Suspected UXO Discovery
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    
+    <!-- PAGE HERO -->
+    <section class="py-16 bg-navy-900 border-b border-slate-800 radar-sweep-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-imas text-xs font-bold uppercase tracking-wider font-mono">
+          Community Safety Awareness &amp; Risk Mitigation
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-white">WW2 UXO Identification &amp; Safety Protocol</h1>
+        <p class="text-slate-300 max-w-3xl mx-auto text-base sm:text-lg leading-relaxed">
+          Over 80 years since World War II, the Solomon Islands remains one of the world's most heavily contaminated battlegrounds. Learn how to recognize dangerous ordnance and keep your community safe.
+        </p>
+      </div>
+    </section>
+
+    <!-- THE 3 GOLDEN RULES: RECOGNIZE, RETREAT, REPORT -->
+    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-2">
+        <span class="badge-imas px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider font-mono">Life-Saving Protocol</span>
+        <h2 class="text-3xl font-extrabold text-white">The Three Golden Rules: Recognize, Retreat, Report</h2>
+      </div>
+
+      <!-- Real Field Safety Warning Sign Banner -->
+      <div class="tactical-card p-6 rounded-2xl border border-red-500/40 bg-gradient-to-r from-red-950/30 via-navy-900 to-navy-950 mb-10 cursor-pointer"
+        data-lightbox-src="assets/images/sibac-bomb-clearance-warning.jpg"
+        data-lightbox-title="Safety Perimeter Warning Board: Keep Out"
+        data-lightbox-caption="Real SIBAC operational site in Guadalcanal: 'WARNING KEEP OUT - BOMB CLEARANCE WORK IN PROGRESS' safety notice and cordon tape. Always observe posted safety perimeters.">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-4 rounded-xl overflow-hidden border border-red-500/30">
+            <img src="assets/images/sibac-bomb-clearance-warning.jpg" alt="Warning Keep Out Bomb Clearance Work in Progress" class="w-full h-44 object-cover">
+          </div>
+          <div class="md:col-span-8 space-y-2 text-xs">
+            <span class="bg-red-600 text-white font-mono font-bold text-[10px] uppercase px-2 py-0.5 rounded">Real Field Precaution</span>
+            <h3 class="text-lg font-bold text-white">Always Respect Exclusion Cordon Perimeters</h3>
+            <p class="text-slate-300 leading-relaxed">
+              When SIBAC technical teams deploy to an active unexploded bomb or mortar site, safety exclusion lines are established immediately (as shown above). Never cross yellow barrier tape or ignore warning signs. Discovered munitions can explode from ground vibrations alone.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <div class="tactical-card p-6 sm:p-8 rounded-2xl border border-red-500/50 bg-red-950/20 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-400 font-black text-2xl font-mono mb-4">
+              01
+            </div>
+            <h3 class="text-xl font-bold text-white">RECOGNIZE</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Understand that strange metal cylinders, rusty fins, heavy metallic balls, or cylindrical shells protruding from the soil or reef are likely LIVE munitions.
+            </p>
+            <ul class="text-xs text-red-300 space-y-1.5 mt-4 pt-4 border-t border-red-900/40">
+              <li>• <strong>NEVER</strong> touch, strike, shake, or move it.</li>
+              <li>• <strong>NEVER</strong> attempt to burn or burn rubbish near it.</li>
+              <li>• <strong>NEVER</strong> attempt to cut or scrap the metal.</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-3 border-t border-slate-800 text-[11px] text-red-400 font-bold uppercase font-mono">
+            Rule: Zero Physical Contact
+          </div>
+        </div>
+
+        <div class="tactical-card p-6 sm:p-8 rounded-2xl border border-amber-500/50 bg-amber-950/20 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-amber-600/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-black text-2xl font-mono mb-4">
+              02
+            </div>
+            <h3 class="text-xl font-bold text-white">RETREAT</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Immediately back away along the exact footprints or path you arrived on. Keep everyone away to establish a secure cordon perimeter.
+            </p>
+            <ul class="text-xs text-amber-300 space-y-1.5 mt-4 pt-4 border-t border-amber-900/40">
+              <li>• Maintain a minimum <strong>100-meter safety distance</strong> for small munitions.</li>
+              <li>• Maintain <strong>300m to 500m distance</strong> for aerial bombs.</li>
+              <li>• Warn nearby children, landowners, and construction workers.</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-3 border-t border-slate-800 text-[11px] text-amber-400 font-bold uppercase font-mono">
+            Rule: Safe Perimeter Evacuation
+          </div>
+        </div>
+
+        <div class="tactical-card p-6 sm:p-8 rounded-2xl border border-cyan-500/50 bg-cyan-950/20 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-cyan-600/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 font-black text-2xl font-mono mb-4">
+              03
+            </div>
+            <h3 class="text-xl font-bold text-white">REPORT</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Contact SIBAC’s 24/7 EOD Emergency Response Team immediately. If safe, record GPS coordinates or clear prominent landmarks from a distance.
+            </p>
+            <ul class="text-xs text-cyan-300 space-y-1.5 mt-4 pt-4 border-t border-cyan-900/40">
+              <li>• Direct Hotline: <strong>(+677) 7798397</strong></li>
+              <li>• Secondary: <strong>7417013 / 7604674</strong></li>
+              <li>• Online GPS Rapid Report form available.</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-3 border-t border-slate-800">
+            <a href="contact.html#emergency-uxo" class="btn-danger w-full py-2.5 rounded-lg text-xs font-bold text-center block">
+              File Rapid Discovery Report →
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- COMMON WW2 MUNITIONS IDENTIFICATION PROFILES -->
+    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-2">
+        <span class="badge-imas px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider font-mono">Munitions Recognition</span>
+        <h2 class="text-3xl font-extrabold text-white">Common WW2 Munitions in the Solomon Islands</h2>
+        <p class="text-slate-400 text-sm">
+          Both United States and Imperial Japanese forces expended massive quantities of air-dropped, land-based, and naval munitions across Guadalcanal and outer islands.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Munition 1: US Aerial Bombs -->
+        <div class="tactical-card p-6 rounded-2xl border border-slate-700">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <span class="badge-imas text-[10px] px-2 py-0.5 rounded font-mono font-bold">AIRCRAFT ORDNANCE</span>
+            <span class="text-red-400 text-xs font-bold font-mono">EXTREME HAZARD</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-3">U.S. General Purpose Aerial Bombs</h3>
+          <p class="text-xs text-slate-300 mt-1">Sizes: 100lb (AN-M30), 250lb (AN-M57), 500lb (AN-M64), 1000lb (AN-M65)</p>
+          <div class="mt-3 p-3 bg-navy-950 rounded-lg text-xs text-slate-400 space-y-1">
+            <p><strong class="text-slate-200">Appearance:</strong> Heavy teardrop or cylindrical steel bodies with tail fin remnants and nose or tail fuze pockets.</p>
+            <p><strong class="text-slate-200">Filler:</strong> 50% explosive weight (TNT or Amatol). Volatile.</p>
+            <p><strong class="text-slate-200">Lethal Blast Radius:</strong> 300 to 1,000+ meters.</p>
+          </div>
+        </div>
+
+        <!-- Munition 2: Japanese Knee Mortar -->
+        <div class="tactical-card p-6 rounded-2xl border border-slate-700">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <span class="badge-imas text-[10px] px-2 py-0.5 rounded font-mono font-bold">INFANTRY MUNITION</span>
+            <span class="text-amber-400 text-xs font-bold font-mono">HIGH VOLATILITY</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-3">Japanese Type 89 50mm "Knee Mortar"</h3>
+          <p class="text-xs text-slate-300 mt-1">Commonly found in surface soil, hillsides, and ridge lines.</p>
+          <div class="mt-3 p-3 bg-navy-950 rounded-lg text-xs text-slate-400 space-y-1">
+            <p><strong class="text-slate-200">Appearance:</strong> Small cylindrical projectile with copper driving band and a pointed brass nose fuze.</p>
+            <p><strong class="text-slate-200">Filler:</strong> Picric acid / TNT. Can crystallize on brass fuzes, creating hyper-sensitive friction traps.</p>
+            <p><strong class="text-slate-200">Lethal Blast Radius:</strong> 25 to 50 meters.</p>
+          </div>
+        </div>
+
+        <!-- Munition 3: Artillery Shells -->
+        <div class="tactical-card p-6 rounded-2xl border border-slate-700">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <span class="badge-imas text-[10px] px-2 py-0.5 rounded font-mono font-bold">ARTILLERY ORDNANCE</span>
+            <span class="text-red-400 text-xs font-bold font-mono">DEEP PENETRATION</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-3">155mm &amp; 105mm Heavy Artillery Shells</h3>
+          <p class="text-xs text-slate-300 mt-1">US Long Tom 155mm and Japanese 10cm / 15cm field artillery.</p>
+          <div class="mt-3 p-3 bg-navy-950 rounded-lg text-xs text-slate-400 space-y-1">
+            <p><strong class="text-slate-200">Appearance:</strong> Heavy pointed steel projectiles with rifling groove bands (rifled during firing).</p>
+            <p><strong class="text-slate-200">Danger:</strong> Unexploded "duds" are armed by rotational centrifugal force and ready to detonate on disturbance.</p>
+            <p><strong class="text-slate-200">Lethal Blast Radius:</strong> 150 to 350 meters.</p>
+          </div>
+        </div>
+
+        <!-- Munition 4: Naval Munitions & Torpedoes -->
+        <div class="tactical-card tactical-card-cyan p-6 rounded-2xl border border-slate-700">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <span class="badge-marine text-[10px] px-2 py-0.5 rounded font-mono font-bold">MARITIME HAZARD</span>
+            <span class="text-cyan-400 text-xs font-bold font-mono">SEABED SILT</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-3">Naval Shells, Torpedoes &amp; Depth Charges</h3>
+          <p class="text-xs text-slate-300 mt-1">Found along coastal wharves, Ironbottom Sound, and anchorages.</p>
+          <div class="mt-3 p-3 bg-navy-950 rounded-lg text-xs text-slate-400 space-y-1">
+            <p><strong class="text-slate-200">Appearance:</strong> Large drum-shaped depth charges, 8-inch naval warship shells, and torpedo warheads.</p>
+            <p><strong class="text-slate-200">Filler:</strong> Torpex or Type 98 high explosive (300kg+ charge).</p>
+            <p><strong class="text-slate-200">Lethal Marine Radius:</strong> Massive hydraulic shockwaves devastating to hulls and divers.</p>
+          </div>
+        </div>
+
+        <!-- Munition 5: Hand Grenades -->
+        <div class="tactical-card p-6 rounded-2xl border border-slate-700">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <span class="badge-imas text-[10px] px-2 py-0.5 rounded font-mono font-bold">INFANTRY FRAGMENTATION</span>
+            <span class="text-amber-400 text-xs font-bold font-mono">SHALLOW SOIL</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-3">Japanese Type 97 &amp; US Mk 2 Hand Grenades</h3>
+          <p class="text-xs text-slate-300 mt-1">Frequently uncovered during residential gardening and trenching.</p>
+          <div class="mt-3 p-3 bg-navy-950 rounded-lg text-xs text-slate-400 space-y-1">
+            <p><strong class="text-slate-200">Appearance:</strong> Segmented cast-iron "pineapple" or smooth cylinder with percussion striker cap.</p>
+            <p><strong class="text-slate-200">Trap:</strong> Rusted safety pins can crumble away; striker springs remain under high internal tension.</p>
+            <p><strong class="text-slate-200">Lethal Radius:</strong> 15 to 30 meters.</p>
+          </div>
+        </div>
+
+        <!-- Munition 6: Chemical & Phosphorus Munitions -->
+        <div class="tactical-card p-6 rounded-2xl border border-slate-700">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <span class="badge-imas text-[10px] px-2 py-0.5 rounded font-mono font-bold">CHEMICAL &amp; WP</span>
+            <span class="text-red-400 text-xs font-bold font-mono">TOXIC &amp; INCENDIARY</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-3">White Phosphorus (WP) &amp; Chemical Munitions</h3>
+          <p class="text-xs text-slate-300 mt-1">Smoke rounds, marker projectiles, and chemical remnants.</p>
+          <div class="mt-3 p-3 bg-navy-950 rounded-lg text-xs text-slate-400 space-y-1">
+            <p><strong class="text-slate-200">Danger:</strong> White phosphorus spontaneously combusts upon exposure to air, burning at 2,700°C and generating toxic phosphoric pentoxide gas.</p>
+            <p><strong class="text-slate-200">Immediate Action:</strong> Keep wet if exposed, do not inhale white smoke, evacuate upwind.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- WHY RUST DOES NOT MAKE IT SAFE -->
+    <section class="py-16 bg-navy-900/60 border-t border-slate-800">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+        <span class="badge-imas px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider font-mono">Debunking Fatal Myths</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">"It's Just Old Scrap Metal" — The Deadliest Misconception</h2>
+        <p class="text-slate-300 text-sm leading-relaxed text-justify sm:text-center">
+          In tropical environments like the Solomon Islands, high humidity, volcanic soil minerals, and saltwater rapidly corrode external bomb casings. However, high explosives (such as TNT, RDX, Amatol, and Picric Acid) are chemical compounds that <strong>do not rot or spoil</strong>. Instead, internal springs, shear pins, and fuzes become dangerously unstable. A slight touch, vibration from a lawnmower, or heat from a rubbish fire can trigger instant detonation.
+        </p>
+        <div class="pt-2 flex flex-col sm:flex-row justify-center gap-4">
+          <a href="contact.html#emergency-uxo" class="btn-danger px-6 py-3 rounded-lg text-xs font-bold">
+            Report Suspicious Object Immediately
+          </a>
+          <a href="tel:+6777798397" class="btn-primary px-6 py-3 rounded-lg text-xs font-bold">
+            Emergency Hotline: (+677) 7798397
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-950 border-t border-slate-800 text-slate-400 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div class="space-y-4">
+          <img src="assets/images/logo.svg" alt="SIBAC Logo" class="h-10 w-auto">
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Solomon Islands Battle Area Clearance (S.I.B.A.C). Registered October 2017 in Lungga, Honiara. Internationally certified IMAS EOD Level 2 &amp; 3 clearance operators.
+          </p>
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider font-heading">Navigation</h4>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="hover:text-amber-400 transition">Home</a></li>
+            <li><a href="about.html" class="hover:text-amber-400 transition">About SIBAC</a></li>
+            <li><a href="services.html" class="hover:text-amber-400 transition">Services</a></li>
+            <li><a href="equipment.html" class="hover:text-amber-400 transition">Equipment &amp; Tech</a></li>
+            <li><a href="projects.html" class="hover:text-amber-400 transition">Projects</a></li>
+            <li><a href="contact.html" class="hover:text-amber-400 transition">Contact</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider font-heading">Contact Details</h4>
+          <p class="text-xs text-slate-300">Lungga, Honiara, Solomon Islands</p>
+          <p class="text-xs text-slate-300">
+            Hotlines: <a href="tel:+6777798397" class="text-amber-400">(+677) 7798397</a> / 7417013 / 7604674
+          </p>
+          <p class="text-xs text-slate-300">
+            Email: <a href="mailto:sibac0589@gmail.com" class="text-amber-400">sibac0589@gmail.com</a>
+          </p>
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider font-heading">Safety Warning</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Never touch or disturb any unexploded ordnance. Call SIBAC EOD Rapid Response immediately.
+          </p>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+        <p>© 2017–2026 Solomon Islands Battle Area Clearance (S.I.B.A.C). All rights reserved.</p>
+        <p>Solomon Islands Registered Business • Lungga, Honiara</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

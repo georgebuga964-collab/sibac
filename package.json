@@ -1,0 +1,26 @@
+{
+  "name": "sibac-website",
+  "version": "1.0.0",
+  "description": "Official Website of Solomon Islands Battle Area Clearance (S.I.B.A.C) - Experts in Battle Area Clearance on World War 2 Munitions both on Land and Sea",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "sibac",
+    "uxo",
+    "eod",
+    "solomon-islands",
+    "battle-area-clearance",
+    "imas",
+    "unexploded-ordnance",
+    "ww2"
+  ],
+  "author": "Solomon Islands Battle Area Clearance (S.I.B.A.C)",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  }
+}

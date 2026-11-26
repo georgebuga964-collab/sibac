@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Uncleared Sector | SIBAC Solomon Islands Battle Area Clearance</title>
+  
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-icon.svg">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#070F1E', 900: '#0B192C', 800: '#112239', 700: '#162B48' },
+            amber: { 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706', 700: '#B45309' },
+            cyan: { 400: '#38BDF8', 500: '#0EA5E9', 600: '#0284C7' }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-navy-950 text-slate-100 min-h-screen flex flex-col justify-between radar-sweep-bg">
+
+  <!-- Minimal Header -->
+  <header class="p-6">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="index.html">
+        <img src="assets/images/logo.svg" alt="SIBAC Logo" class="h-10 w-auto">
+      </a>
+      <a href="index.html" class="text-xs font-mono text-amber-400 hover:underline">
+        ← Return to Safe Perimeter (Home)
+      </a>
+    </div>
+  </header>
+
+  <!-- 404 Perimeter Warning Content -->
+  <main class="max-w-xl mx-auto px-4 text-center space-y-6 my-auto">
+    
+    <div class="inline-block p-4 rounded-3xl bg-red-950/60 border border-red-500/60 shadow-2xl">
+      <div class="w-20 h-20 mx-auto rounded-2xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-4xl mb-2">
+        ⚠️
+      </div>
+      <span class="text-red-400 font-mono font-black text-sm uppercase tracking-widest block">
+        HALT! UNCLEARED SECTOR (404)
+      </span>
+    </div>
+
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-white">Target Coordinate Not Found</h1>
+    
+    <p class="text-slate-300 text-sm leading-relaxed">
+      You have strayed outside the cleared operational grid. The requested URL or page parameter does not exist or has been relocated to another clearance sector.
+    </p>
+
+    <!-- Hazard Tape Bar -->
+    <div class="h-3 w-full hazard-stripe rounded-full my-4"></div>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+      <a href="index.html" class="btn-primary px-6 py-3 rounded-lg text-xs font-bold w-full sm:w-auto">
+        Return to Safe Home Perimeter
+      </a>
+      <a href="contact.html" class="px-6 py-3 rounded-lg text-xs font-semibold border border-slate-700 bg-navy-900 text-slate-200 hover:text-white w-full sm:w-auto">
+        Contact Operations Command
+      </a>
+    </div>
+
+    <div class="pt-6 text-xs text-slate-500 font-mono">
+      Error Code: ERR_ORBIT_OUT_OF_BOUNDS_404 | Solomon Islands Battle Area Clearance
+    </div>
+
+  </main>
+
+  <footer class="p-6 text-center text-[11px] text-slate-600 font-mono">
+    © 2017–2026 Solomon Islands Battle Area Clearance (S.I.B.A.C). Lungga, Honiara.
+  </footer>
+
+</body>
+</html>

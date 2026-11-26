@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | SIBAC - Solomon Islands Battle Area Clearance | Land & Underwater EOD</title>
+  
+  <meta name="description" content="SIBAC Battle Area Clearance services: UXO clearance on land (housing, roads, airfields, utilities), underwater UXO clearance (wharves, reefs, shipwrecks), desktop assessments, GIS surveys, and marine diving.">
+  <meta name="keywords" content="SIBAC services, UXO land clearance, underwater UXO clearance Solomon Islands, wharf clearance, UXO cost estimator, GIS survey Honiara">
+  <meta name="robots" content="index, follow">
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-icon.svg">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#070F1E', 900: '#0B192C', 800: '#112239', 700: '#162B48' },
+            amber: { 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706', 700: '#B45309' },
+            cyan: { 400: '#38BDF8', 500: '#0EA5E9', 600: '#0284C7' }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-navy-950 text-slate-100 flex flex-col min-h-screen">
+
+  <!-- TOP EMERGENCY BANNER -->
+  <aside class="bg-amber-600 text-slate-950 text-xs py-2 px-4 font-semibold tracking-wide border-b border-amber-500/30">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-600 animate-ping"></span>
+        <span class="font-bold tracking-wider uppercase text-slate-950">24/7 WW2 UXO Discovery Hotline:</span>
+        <a href="tel:+6777798397" class="underline font-bold hover:text-black transition">(+677) 7798397</a> / 
+        <a href="tel:+6777417013" class="underline font-bold hover:text-black transition">7417013</a> / 
+        <a href="tel:+6777604674" class="underline font-bold hover:text-black transition">7604674</a>
+      </div>
+      <div class="flex items-center gap-3 text-[11px]">
+        <span class="bg-slate-950/20 px-2 py-0.5 rounded text-slate-900 font-mono font-bold">IMAS EOD Level 2 &amp; 3 Certified</span>
+        <span class="hidden md:inline">•</span>
+        <span class="hidden md:inline">Registered Oct 2017 • Lungga, Honiara</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header id="main-header" class="sticky top-0 z-40 bg-navy-950/90 backdrop-blur-md border-b border-slate-800 transition-all duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="assets/images/logo.svg" alt="SIBAC Logo" class="h-12 w-auto sm:h-14">
+        </a>
+
+        <nav class="hidden lg:flex items-center space-x-1" aria-label="Main Navigation">
+          <a href="index.html" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 rounded-md transition">Home</a>
+          <a href="about.html" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 rounded-md transition">About Us</a>
+          <a href="services.html" class="px-3 py-2 text-sm font-semibold text-amber-400 bg-amber-500/10 rounded-md" aria-current="page">Services</a>
+          <a href="equipment.html" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 rounded-md transition">Equipment &amp; Tech</a>
+          <a href="projects.html" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 rounded-md transition">Projects</a>
+          <a href="uxo-guide.html" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 rounded-md transition">UXO Safety Guide</a>
+          <a href="contact.html" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 rounded-md transition">Contact</a>
+        </nav>
+
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="contact.html#emergency-uxo" class="btn-danger px-3.5 py-2 text-xs font-bold rounded-lg flex items-center gap-1.5 shadow-md shadow-red-950">
+            Report UXO
+          </a>
+          <a href="#estimator" class="btn-primary px-4 py-2 text-xs font-bold rounded-lg shadow-md">
+            Cost Estimator
+          </a>
+        </div>
+
+        <div class="lg:hidden flex items-center gap-2">
+          <button id="mobile-menu-btn" type="button" class="p-2 rounded-md text-slate-400 hover:text-white hover:bg-navy-800 focus:outline-none" aria-label="Toggle navigation menu">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy-900/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-3 pb-6">
+      <div class="flex justify-between items-center pb-3 border-b border-slate-800 mb-3">
+        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Navigation Menu</span>
+        <button id="close-mobile-menu" class="text-slate-400 hover:text-white text-sm font-semibold">✕ Close</button>
+      </div>
+      <nav class="flex flex-col space-y-2">
+        <a href="index.html" class="px-3 py-2 text-base font-medium text-slate-300 hover:bg-navy-800 rounded-md">Home</a>
+        <a href="about.html" class="px-3 py-2 text-base font-medium text-slate-300 hover:bg-navy-800 rounded-md">About Us</a>
+        <a href="services.html" class="px-3 py-2 text-base font-semibold text-amber-400 bg-navy-800 rounded-md">Services</a>
+        <a href="equipment.html" class="px-3 py-2 text-base font-medium text-slate-300 hover:bg-navy-800 rounded-md">Specialized Equipment</a>
+        <a href="projects.html" class="px-3 py-2 text-base font-medium text-slate-300 hover:bg-navy-800 rounded-md">Projects</a>
+        <a href="uxo-guide.html" class="px-3 py-2 text-base font-medium text-slate-300 hover:bg-navy-800 rounded-md">UXO Identification</a>
+        <a href="contact.html" class="px-3 py-2 text-base font-medium text-slate-300 hover:bg-navy-800 rounded-md">Contact Us</a>
+      </nav>
+      <div class="mt-5 pt-4 border-t border-slate-800 flex flex-col gap-2">
+        <a href="contact.html#emergency-uxo" class="btn-danger w-full py-2.5 text-center rounded-lg text-sm font-bold">
+          ⚠️ Report Suspected UXO Discovery
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    
+    <!-- PAGE HERO -->
+    <section class="py-16 bg-navy-900 border-b border-slate-800 radar-sweep-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-imas text-xs font-bold uppercase tracking-wider">
+          Internationally Recognised Personnel
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-white">Battle Area Clearance Services</h1>
+        <p class="text-slate-300 max-w-3xl mx-auto text-base sm:text-lg leading-relaxed">
+          With internationally recognised trained personnel, we provide high quality UXO assessment, technical survey, sub-surface scanning, and safe remediation across land and sea.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 1: UXO CLEARANCE ON LAND -->
+    <section id="land-clearance" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <div class="lg:col-span-4 space-y-4 lg:sticky lg:top-28">
+          <span class="badge-imas px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Category 01</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">UXO Clearance on Land</h2>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            High-precision terrestrial scanning utilizing the Ebinger 740 Large-Loop and Ebinger PIDD to ensure development zones are 100% free of unexploded bombs, artillery, and mortar munitions up to 6 meters deep.
+          </p>
+          <div class="p-4 rounded-xl bg-navy-900 border border-slate-700 space-y-2">
+            <span class="text-xs font-mono font-bold text-amber-400 uppercase">Clearance Deliverable</span>
+            <p class="text-xs text-slate-300">
+              Upon successful completion, clients receive an official IMAS-compliant Battle Area Clearance Certificate and GIS boundary plot approved for development.
+            </p>
+          </div>
+          <a href="#estimator" class="btn-primary w-full py-3 rounded-lg text-xs font-bold text-center block">
+            Estimate Land Clearance Cost →
+          </a>
+        </div>
+
+        <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <div class="tactical-card p-5 rounded-xl border border-slate-700/80">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-sm mb-3">01</div>
+            <h3 class="text-base font-bold text-white">Private &amp; Public Housing / Infrastructure</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Clearance for private residential home plots, community subdivisions, public playgrounds, schools, and civic recreational parks across Honiara and outer provinces.
+            </p>
+          </div>
+
+          <div class="tactical-card p-5 rounded-xl border border-slate-700/80">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-sm mb-3">02</div>
+            <h3 class="text-base font-bold text-white">Road &amp; Highway Development</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Linear battle area clearance for new road constructions, road realignments, carriageway expansions, earth cuts, and embankment stability verification.
+            </p>
+          </div>
+
+          <div class="tactical-card p-5 rounded-xl border border-slate-700/80">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-sm mb-3">03</div>
+            <h3 class="text-base font-bold text-white">Bridges, Culverts &amp; Waterways</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Clearance of cross-roads, riverbeds, stream crossings, bridge abutment piling zones, and drainage culverts where discarded ordnance was historically concentrated.
+            </p>
+          </div>
+
+          <div class="tactical-card p-5 rounded-xl border border-slate-700/80">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-sm mb-3">04</div>
+            <h3 class="text-base font-bold text-white">Airfield Construction &amp; Expansion</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Runway extensions, taxiways, aprons, navigational aid zones, and surrounding coastal sea fronts for domestic airports and international aviation gateways.
+            </p>
+          </div>
+
+          <div class="tactical-card p-5 rounded-xl border border-slate-700/80">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-sm mb-3">05</div>
+            <h3 class="text-base font-bold text-white">Petroleum &amp; Newly Constructed Sites</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              High-consequence hazardous zone clearance for fuel tank farms, petroleum storage terminals, gas pipelines, and offshore transfer facilities.
+            </p>
+          </div>
+
+          <div class="tactical-card p-5 rounded-xl border border-slate-700/80">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-sm mb-3">06</div>
+            <h3 class="text-base font-bold text-white">Public Utilities &amp; Fiber Optic Cables</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              UXO assessments and clearance for underground or overhead high-voltage power transmission corridors, submarine and overland fiber optic cable routes, and water mains.
+            </p>
+          </div>
+
+          <div class="tactical-card p-5 rounded-xl border border-slate-700/80 md:col-span-2 bg-gradient-to-r from-navy-800 to-navy-900">
+            <h3 class="text-base font-bold text-amber-400">Custom Civil &amp; Commercial Land Operations</h3>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              Any other land activity that needs clearance from UXOs or dangerous materials, our team stands by to assist or to be employed in its removal.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: UNDERWATER UXO CLEARANCE -->
+    <section id="underwater-clearance" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <div class="lg:col-span-4 space-y-4 lg:sticky lg:top-28">
+          <span class="badge-marine px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Category 02</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Underwater UXO Clearance</h2>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Operating in Ironbottom Sound, deep bays, and barrier reefs, our commercial dive team deploys submersible magnetometers and underwater metal detectors to secure marine infrastructure.
+          </p>
+          <div class="p-4 rounded-xl bg-navy-900 border border-slate-700 space-y-2">
+            <span class="text-xs font-mono font-bold text-cyan-400 uppercase">Marine Equipment</span>
+            <p class="text-xs text-slate-300">
+              Utilizing the <strong>Magnex 120</strong> submersible detector, capable of locating deeply silted ordnance before pile driving or dredging commences.
+            </p>
+          </div>
+          <a href="#estimator" class="btn-primary w-full py-3 rounded-lg text-xs font-bold text-center block">
+            Estimate Underwater Operation →
+          </a>
+        </div>
+
+        <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <div class="tactical-card tactical-card-cyan p-5 rounded-xl border border-slate-700/80">
+            <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-sm mb-3">01</div>
+            <h3 class="text-base font-bold text-white">Wharf, Jetty &amp; Port Infrastructure</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Comprehensive UXO clearance of maritime development berths, seabed areas, and approach channels prior to pile driving, sheet piling, or dredging.
+            </p>
+          </div>
+
+          <div class="tactical-card tactical-card-cyan p-5 rounded-xl border border-slate-700/80">
+            <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-sm mb-3">02</div>
+            <h3 class="text-base font-bold text-white">Seafront Commercial &amp; Private Sites</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              UXO clearance provided for any private or public company for their development along beaches, marinas, seawalls, and coastal reclamation zones.
+            </p>
+          </div>
+
+          <div class="tactical-card tactical-card-cyan p-5 rounded-xl border border-slate-700/80">
+            <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-sm mb-3">03</div>
+            <h3 class="text-base font-bold text-white">Diving Sites, Deep Sea &amp; Reefs</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Sub-aquatic surveys for ecotourism dive spots, coral reef reserves, and private island resorts to ensure scuba divers and marine life are completely safe from live munitions.
+            </p>
+          </div>
+
+          <div class="tactical-card tactical-card-cyan p-5 rounded-xl border border-slate-700/80">
+            <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-sm mb-3">04</div>
+            <h3 class="text-base font-bold text-white">Deep-Sea Wrecks &amp; Submerged Munitions</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Specialized assessment and clearance for WW2 warship and aircraft wrecks containing unexpended torpedoes, depth charges, shells, and bombs.
+            </p>
+          </div>
+
+          <div class="tactical-card tactical-card-cyan p-5 rounded-xl border border-slate-700/80">
+            <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-sm mb-3">05</div>
+            <h3 class="text-base font-bold text-white">Lighthouse Marine Foundations</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Pre-construction seabed clearance for maritime navigational beacons, lighthouses, offshore buoys, and mooring anchorages.
+            </p>
+          </div>
+
+          <div class="tactical-card tactical-card-cyan p-5 rounded-xl border border-slate-700/80">
+            <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-sm mb-3">06</div>
+            <h3 class="text-base font-bold text-white">Bespoke Underwater Marine Operations</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Plus, any underwater UXO clearance activities needed for development either by an individual, private enterprise, provincial government, or donor body.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: OTHER SPECIALIZED TECHNICAL & MARINE SERVICES -->
+    <section id="specialized-services" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-2">
+        <span class="badge-imas px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Category 03</span>
+        <h2 class="text-3xl font-extrabold text-white">Specialized Technical, Marine &amp; Intelligence Services</h2>
+        <p class="text-slate-400 text-sm">
+          Beyond standard site clearance, SIBAC delivers high-tier consulting, marine salvage, and security support.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <div class="tactical-card p-6 rounded-xl border border-slate-700">
+          <div class="text-amber-400 text-2xl font-bold mb-2">📋</div>
+          <h3 class="text-lg font-bold text-white">Desktop Historical Assessment</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            Rigorous analysis of WW2 battle archives, Japanese Imperial troop dispositions, U.S. Marine Corps assault logs, and Allied aerial bombing records to evaluate contamination probability before field expenditure.
+          </p>
+        </div>
+
+        <div class="tactical-card p-6 rounded-xl border border-slate-700">
+          <div class="text-cyan-400 text-2xl font-bold mb-2">🧭</div>
+          <h3 class="text-lg font-bold text-white">Technical Surveys &amp; GIS Mapping</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            Led by Clifton Legumana (BA Geospatial), providing high-resolution GPS mapping, polygon boundary documentation, and digital GIS layers for client engineering teams and government registries.
+          </p>
+        </div>
+
+        <div class="tactical-card p-6 rounded-xl border border-slate-700">
+          <div class="text-emerald-400 text-2xl font-bold mb-2">🤿</div>
+          <h3 class="text-lg font-bold text-white">Marine Sampling &amp; Research Diving</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            Certified commercial scientific diving to collect benthic samples, coral health specimens, sediment cores, and water quality telemetry for marine research institutes and environmental impact studies.
+          </p>
+        </div>
+
+        <div class="tactical-card p-6 rounded-xl border border-slate-700">
+          <div class="text-amber-400 text-2xl font-bold mb-2">⚓</div>
+          <h3 class="text-lg font-bold text-white">Ship Hull Inspection &amp; Cleaning</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            In-water underwater hull assessments, propeller inspections, acoustic transducer checks, sea-chest clearing, and biofouling removal for commercial vessels and barges in Honiara port.
+          </p>
+        </div>
+
+        <div class="tactical-card p-6 rounded-xl border border-slate-700">
+          <div class="text-cyan-400 text-2xl font-bold mb-2">🔍</div>
+          <h3 class="text-lg font-bold text-white">Recovery of Lost Marine Items</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            Deep underwater search and salvage for lost ship anchors, mooring chains, heavy drilling machinery, lost cargo containers, or marine tools dropped at sea.
+          </p>
+        </div>
+
+        <div class="tactical-card p-6 rounded-xl border border-slate-700">
+          <div class="text-emerald-400 text-2xl font-bold mb-2">🚢</div>
+          <h3 class="text-lg font-bold text-white">Government Deep-Sea Team Assistance</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            Providing high-qualification diving logistics, support vessels, and EOD safety escort for government scientific and environmental delegations on deep offshore expeditions.
+          </p>
+        </div>
+
+        <div class="tactical-card p-6 rounded-xl border border-slate-700">
+          <div class="text-amber-400 text-2xl font-bold mb-2">📢</div>
+          <h3 class="text-lg font-bold text-white">Community UXO Safety Awareness</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            Delivering crucial educational briefings to schools, rural village committees, and civil workforces on recognizing WW2 ordnance and strictly following life-saving "Do Not Touch" protocols.
+          </p>
+        </div>
+
+        <div class="tactical-card p-6 rounded-xl border border-slate-700">
+          <div class="text-cyan-400 text-2xl font-bold mb-2">🎯</div>
+          <h3 class="text-lg font-bold text-white">Ordnance Identification &amp; Escort</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            Rapid expert identification of discovered explosive munitions for government departments, private individuals, or developers, plus secure escort and safe transport for neutralization.
+          </p>
+        </div>
+
+        <div class="tactical-card p-6 rounded-xl border border-slate-700">
+          <div class="text-red-400 text-2xl font-bold mb-2">🛡️</div>
+          <h3 class="text-lg font-bold text-white">VIP &amp; Summit IED Searches</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            Discreet, certified Improvised Explosive Device (IED) physical and electronic search sweeps of conference halls, hotels, vehicle convoys, and critical venues for international VIP summits.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: CLEARANCE METHODOLOGY WORKFLOW -->
+    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-2">
+        <span class="badge-imas px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Methodology</span>
+        <h2 class="text-3xl font-extrabold text-white">The SIBAC 6-Stage IMAS Clearance Lifecycle</h2>
+        <p class="text-slate-400 text-sm">
+          Every project adheres to a proven, audited, and strictly controlled operational procedure.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <div class="p-5 rounded-xl bg-navy-900 border border-slate-800 relative">
+          <div class="text-xs font-mono text-amber-400 font-bold mb-1">STAGE 01</div>
+          <h3 class="text-base font-bold text-white">Desktop Analysis &amp; Historical Review</h3>
+          <p class="text-xs text-slate-400 mt-2">Archival bomb plot correlation, battle lines mapping, and risk tier evaluation.</p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-navy-900 border border-slate-800 relative">
+          <div class="text-xs font-mono text-cyan-400 font-bold mb-1">STAGE 02</div>
+          <h3 class="text-base font-bold text-white">Non-Technical &amp; Technical Survey</h3>
+          <p class="text-xs text-slate-400 mt-2">Site boundary establishment with high-accuracy GPS and initial surface proofing.</p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-navy-900 border border-slate-800 relative">
+          <div class="text-xs font-mono text-emerald-400 font-bold mb-1">STAGE 03</div>
+          <h3 class="text-base font-bold text-white">Deep Subsurface Scanner Deployment</h3>
+          <p class="text-xs text-slate-400 mt-2">Ebinger 740 Large-Loop &amp; Magnex 120 systematic grid scanning down to 6m depth.</p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-navy-900 border border-slate-800 relative">
+          <div class="text-xs font-mono text-amber-400 font-bold mb-1">STAGE 04</div>
+          <h3 class="text-base font-bold text-white">Target Pinpointing &amp; Safe Excavation</h3>
+          <p class="text-xs text-slate-400 mt-2">Ebinger PIDD pinpoint isolation, manual EOD excavation, and fuze status diagnosis.</p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-navy-900 border border-slate-800 relative">
+          <div class="text-xs font-mono text-red-400 font-bold mb-1">STAGE 05</div>
+          <h3 class="text-base font-bold text-white">Disposal, Demolition or Transit</h3>
+          <p class="text-xs text-slate-400 mt-2">Controlled explosive demolition or safe escorted transportation per IMAS standards.</p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-navy-900 border border-slate-800 relative">
+          <div class="text-xs font-mono text-emerald-400 font-bold mb-1">STAGE 06</div>
+          <h3 class="text-base font-bold text-white">Final Clearance Certification &amp; Sign-off</h3>
+          <p class="text-xs text-slate-400 mt-2">Issuance of official Battle Area Clearance Certificate and GIS QA sign-off.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5: INTERACTIVE FEASIBILITY & COST ESTIMATOR -->
+    <section id="estimator" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="tactical-card p-6 sm:p-10 rounded-3xl border border-slate-700 shadow-2xl">
+        
+        <div class="max-w-3xl mb-8 space-y-2">
+          <span class="badge-imas px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider font-mono">Interactive Planning Tool</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Clearance Feasibility &amp; Budget Estimator</h2>
+          <p class="text-slate-300 text-xs sm:text-sm">
+            Enter your site parameters below to calculate estimated operational timeframe, required crew allocation, recommended scanning equipment, and budgetary guidance.
+          </p>
+        </div>
+
+        <form id="feasibility-calculator" class="grid grid-cols-1 lg:grid-cols-12 gap-8" onsubmit="return false;">
+          
+          <!-- Inputs Column -->
+          <div class="lg:col-span-7 space-y-5">
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="calc-type" class="block text-xs font-bold text-slate-300 mb-1.5 uppercase font-mono">Environment Type</label>
+                <select id="calc-type" class="w-full bg-navy-950 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500">
+                  <option value="land">Land / Terrestrial Site</option>
+                  <option value="underwater">Underwater / Marine / Wharf</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="calc-area" class="block text-xs font-bold text-slate-300 mb-1.5 uppercase font-mono">Area Size (Square Meters - m²)</label>
+                <input type="number" id="calc-area" value="3500" min="100" max="500000" step="100" class="w-full bg-navy-950 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500">
+                <span class="text-[10px] text-slate-400 mt-1 block">E.g., 3,500 m² ≈ 0.35 hectares</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="calc-depth" class="block text-xs font-bold text-slate-300 mb-1.5 uppercase font-mono">Required Detection Depth (m)</label>
+                <select id="calc-depth" class="w-full bg-navy-950 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500">
+                  <option value="1.0">Up to 1.0 meter (Shallow Utilities / Foundation)</option>
+                  <option value="2.5" selected>Up to 2.5 meters (Standard Civil Works / Roads)</option>
+                  <option value="4.0">Up to 4.0 meters (Deep Piling / Bridge Abutments)</option>
+                  <option value="6.0">Up to 6.0 meters (Ebinger 740 Maximum Penetration)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="calc-terrain" class="block text-xs font-bold text-slate-300 mb-1.5 uppercase font-mono">Terrain / Seabed Condition</label>
+                <select id="calc-terrain" class="w-full bg-navy-950 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500">
+                  <option value="clear">Clear / Graded / Open Ground</option>
+                  <option value="vegetation" selected>Moderate Tropical Vegetation / Bush</option>
+                  <option value="rocky_reef">Heavy Coral Reef / Mud / Silted Seabed</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="calc-urgency" class="block text-xs font-bold text-slate-300 mb-1.5 uppercase font-mono">Mobilization Urgency</label>
+              <select id="calc-urgency" class="w-full bg-navy-950 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500">
+                <option value="standard">Standard Schedule (1 to 2 Weeks Mobilization)</option>
+                <option value="priority">Priority Rapid Dispatch (&lt; 72 Hours)</option>
+              </select>
+            </div>
+
+          </div>
+
+          <!-- Dynamic Output Calculation Panel -->
+          <div class="lg:col-span-5 bg-navy-950/90 border border-slate-700/80 rounded-2xl p-6 flex flex-col justify-between space-y-6">
+            
+            <div class="space-y-4">
+              <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                <span class="text-xs font-mono uppercase text-amber-400 font-bold">Calculation Summary</span>
+                <span class="badge-imas text-[10px] px-2 py-0.5 rounded font-mono">Preliminary Estimate</span>
+              </div>
+
+              <div>
+                <span class="text-[11px] text-slate-400 uppercase font-semibold">Estimated Operational Duration:</span>
+                <p id="calc-est-days" class="text-2xl font-black text-white font-mono mt-0.5">3 Operational Days</p>
+              </div>
+
+              <div>
+                <span class="text-[11px] text-slate-400 uppercase font-semibold">Allocated EOD Team Configuration:</span>
+                <p id="calc-team-size" class="text-xs font-bold text-cyan-300 mt-1">1x EOD Level 3, 1x Level 2, 4x Casual Assistants</p>
+              </div>
+
+              <div>
+                <span class="text-[11px] text-slate-400 uppercase font-semibold">Mandatory Equipment Deployment:</span>
+                <p id="calc-equipment-rec" class="text-xs font-bold text-amber-300 mt-1">Ebinger 740 Large-Loop + Ebinger PIDD Pinpointer</p>
+              </div>
+
+              <div class="p-3 bg-navy-900 rounded-lg border border-slate-800">
+                <span class="text-[11px] text-slate-400 uppercase font-semibold block">Indicative Budgetary Range:</span>
+                <p id="calc-est-range" class="text-xs font-bold text-emerald-400 mt-1 font-mono">Approx. SBD $16,500 – $29,000</p>
+                <p class="text-[10px] text-slate-500 mt-1">*Final quote confirmed after formal Technical Survey (TS) and scope evaluation.</p>
+              </div>
+            </div>
+
+            <a href="contact.html" class="btn-primary w-full py-3 rounded-lg text-xs font-bold text-center block shadow-lg">
+              Book Official Technical Survey With SIBAC →
+            </a>
+
+          </div>
+
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-950 border-t border-slate-800 text-slate-400 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div class="space-y-4">
+          <img src="assets/images/logo.svg" alt="SIBAC Logo" class="h-10 w-auto">
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Solomon Islands Battle Area Clearance (S.I.B.A.C). Registered October 2017 in Lungga, Honiara. Internationally certified IMAS EOD Level 2 &amp; 3 clearance operators.
+          </p>
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider font-heading">Navigation</h4>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="hover:text-amber-400 transition">Home</a></li>
+            <li><a href="about.html" class="hover:text-amber-400 transition">About SIBAC</a></li>
+            <li><a href="services.html" class="text-amber-400 font-bold">Services</a></li>
+            <li><a href="equipment.html" class="hover:text-amber-400 transition">Equipment &amp; Tech</a></li>
+            <li><a href="projects.html" class="hover:text-amber-400 transition">Projects</a></li>
+            <li><a href="contact.html" class="hover:text-amber-400 transition">Contact</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider font-heading">Contact Details</h4>
+          <p class="text-xs text-slate-300">Lungga, Honiara, Solomon Islands</p>
+          <p class="text-xs text-slate-300">
+            Hotlines: <a href="tel:+6777798397" class="text-amber-400">(+677) 7798397</a> / 7417013 / 7604674
+          </p>
+          <p class="text-xs text-slate-300">
+            Email: <a href="mailto:sibac0589@gmail.com" class="text-amber-400">sibac0589@gmail.com</a>
+          </p>
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider font-heading">Accreditation</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            IMAS / CEN EOD Level 1, 2, and 3 Standards for World War 2 U.S. and Japanese Munitions. Trained by U.S. and Australian military personnel.
+          </p>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+        <p>© 2017–2026 Solomon Islands Battle Area Clearance (S.I.B.A.C). All rights reserved.</p>
+        <p>Solomon Islands Registered Business • Lungga, Honiara</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

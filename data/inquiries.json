@@ -1,0 +1,62 @@
+[
+  {
+    "id": "INQ-MWXHU576-67",
+    "type": "quote_inquiry",
+    "name": "Automated Test Client",
+    "email": "test@example.com",
+    "phone": "+677 7799999",
+    "service": "Land UXO Clearance",
+    "location": "Honiara Test Plot",
+    "message": "Automated test inquiry for SIBAC verification suite.",
+    "status": "Pending Review",
+    "submittedAt": "2026-11-26T11:53:08.562Z"
+  },
+  {
+    "id": "INQ-MWXHMCXE-409",
+    "type": "quote_inquiry",
+    "name": "Automated Test Client",
+    "email": "test@example.com",
+    "phone": "+677 7799999",
+    "service": "Land UXO Clearance",
+    "location": "Honiara Test Plot",
+    "message": "Automated test inquiry for SIBAC verification suite.",
+    "status": "Pending Review",
+    "submittedAt": "2026-11-26T11:47:05.330Z"
+  },
+  {
+    "id": "INQ-M1A92K-104",
+    "type": "quote_inquiry",
+    "name": "Marcus Teva",
+    "email": "m.teva@pacificcivil.sb",
+    "phone": "+677 7492100",
+    "service": "Land UXO Clearance",
+    "location": "North Guadalcanal Commercial Agricultural Block (12 Hectares)",
+    "message": "We are preparing for a commercial coconut processing facility and need full depth scanning down to 3 meters before earthmoving equipment mobilizes. Please advise on Ebinger 740 availability.",
+    "status": "Under Technical Review",
+    "submittedAt": "2026-11-25T08:15:00.000Z"
+  },
+  {
+    "id": "INQ-K8B71Q-308",
+    "type": "quote_inquiry",
+    "name": "Evelyn Kura",
+    "email": "evelyn.k@solomonmaritime.com",
+    "phone": "+677 7831102",
+    "service": "Underwater UXO Clearance",
+    "location": "Tulagi Harbor Jetty Expansion",
+    "message": "We require pre-piling marine scanning using the Magnex 120 submersible detector for 24 concrete pile positions at depths between 8m and 18m.",
+    "status": "Dispatched",
+    "submittedAt": "2026-11-24T14:30:00.000Z"
+  },
+  {
+    "id": "INQ-J3D45L-512",
+    "type": "quote_inquiry",
+    "name": "David Wane",
+    "email": "dwane@infra.gov.sb",
+    "phone": "+677 7791402",
+    "service": "Technical Survey & GIS",
+    "location": "Western Province Road Realignment Corridor",
+    "message": "Need non-technical survey and GIS boundary map for 15km of feeder roads crossing historic WW2 patrol lines.",
+    "status": "Completed & Certified",
+    "submittedAt": "2026-11-23T11:00:00.000Z"
+  }
+]

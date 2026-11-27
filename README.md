@@ -14,8 +14,6 @@ This website serves as SIBAC's official digital presence, featuring:
 - Detailed technical breakdowns of why **specialized deep-scanning (up to 6m)** is strictly required over shallow (30cm) landmine detectors
 - Complete **IMAS / CEN EOD Levels 1, 2, and 3** accreditation transparency
 - An interactive **Feasibility & Clearance Budget Estimator**
-- A 24/7 **Rapid Emergency UXO Reporting Portal** with browser GPS coordinate capture
-- Dedicated **Operations Dispatch Dashboard (`admin.html`)** with persistent JSON storage
 
 ---
 
@@ -29,9 +27,8 @@ This website serves as SIBAC's official digital presence, featuring:
 | **Equipment & Tech** | `equipment.html` | Technical comparative analysis (Shallow 30cm General Purpose vs Deep 6m Specialized Detectors), depth diagram graphic, and SIBAC's owned inventory (Ebinger 740 Large-Loop, Magnex 120, Ebinger PIDD). |
 | **Projects & Operations** | `projects.html` | Interactive filterable project portfolio with case studies (East Guadalcanal highway, Point Cruz harbor wharf piling, Henderson airfield corridor, fiber optic route, ecotourism reef clearance, and ship anchor salvage) with interactive modal dialogs. |
 | **UXO Safety Guide** | `uxo-guide.html` | Community life-saving educational guide: "Recognize, Retreat, Report", identification profiles of common US and Japanese aerial bombs, artillery shells, knee mortars, grenades, depth charges, and chemical munitions. |
-| **Contact & Dispatch** | `contact.html` | Dual-purpose portal: Commercial clearance inquiry form + 24/7 Rapid Emergency UXO Report Form with automatic GPS coordinate detection, interactive Solomon Islands operational map, direct hotline numbers, and email contacts. |
+| **Contact** | `contact.html` | Direct phone and email contacts, emergency hotline numbers, and Solomon Islands operational map. |
 | **404 Warning** | `404.html` | Custom military-themed perimeter breach error page directing visitors safely back to the home perimeter. |
-| **Operations Command** | `admin.html` | Internal dispatcher console to view, filter, update, and manage incoming commercial inquiries and urgent emergency reports. |
 
 ---
 
@@ -43,16 +40,15 @@ This website serves as SIBAC's official digital presence, featuring:
   - Detection & Maritime Cyan (`#0284C7`, `#38BDF8`)
   - Hazard Red (`#EF4444`, `#DC2626`)
   - Success Green (`#10B981`)
-- **Vanilla JavaScript (`assets/js/main.js`, `assets/js/admin.js`)**: Clean, lightweight code providing mobile menus, interactive project modals, portfolio filtering, live stats counter animations, GPS coordinate detection, cost estimation algorithms, and toast notifications. Zero heavy framework lock-in.
-- **Backend API (`server.js`)**: Fast Node.js / Express server handling form input sanitization, RESTful CRUD endpoints (`/api/inquiries`, `/api/emergency-report`), and file-based JSON persistence (`data/inquiries.json`, `data/emergency_reports.json`).
-- **Resilience**: Client forms automatically fallback to browser `localStorage` if running in an offline static file environment (`file://` or static CDN).
+- **Vanilla JavaScript (`assets/js/main.js`)**: Lightweight code for mobile menus, interactive project modals, portfolio filtering, live stats counters, the cost estimator, and toast notifications.
+- **Backend (`server.js`)**: Lightweight Express static website server with a health check endpoint. Contact is handled directly by phone or email; the site does not collect or store submissions.
 - **SEO & Performance**: Open Graph metadata, Schema.org JSON-LD structured data for local emergency and engineering services, `sitemap.xml`, and `robots.txt`.
 
 ---
 
 ## 4. Installation & Local Development
 
-### Option A: Running with Node.js & Express (Recommended for Full Backend API)
+### Option A: Running with Node.js & Express
 1. Verify Node.js (v18+) is installed:
    ```bash
    node -v
@@ -71,7 +67,6 @@ This website serves as SIBAC's official digital presence, featuring:
    ```
 4. Open your browser:
    - **Public Website:** `http://localhost:3000`
-   - **Operations Command Portal:** `http://localhost:3000/admin.html`
    - **API Health Check:** `http://localhost:3000/api/health`
 
 ### Option B: Running as a Pure Static Website
@@ -97,13 +92,13 @@ Because all HTML, CSS, SVG graphics, and client-side JavaScript are fully bundle
 4. Deploy! All HTML pages, assets, and styles will render with 100/100 Lighthouse performance.
 
 ### Production Linux / VPS (Ubuntu, Debian, Nginx)
-To run the Node.js API with PM2 behind Nginx:
+To serve the website with PM2 behind Nginx:
 ```bash
 # 1. Install PM2
 npm install -g pm2
 
-# 2. Start SIBAC API daemon
-pm2 start server.js --name "sibac-portal"
+# 2. Start SIBAC website server
+pm2 start server.js --name "sibac-website"
 pm2 save
 pm2 startup
 ```
@@ -136,8 +131,6 @@ server {
   Open `about.html` and edit the cards under `#team`.
 - **Adding New Equipment:**
   Open `equipment.html` and update the cards in the inventory section.
-- **Adding Inquiries via Code:**
-  Edit `data/inquiries.json` or submit directly through the contact forms.
 
 ---
 

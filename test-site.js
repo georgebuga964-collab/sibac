@@ -31,7 +31,6 @@ const requiredFiles = [
   'uxo-guide.html',
   'contact.html',
   '404.html',
-  'admin.html',
   'package.json',
   'server.js',
   'README.md',
@@ -49,14 +48,11 @@ requiredFiles.forEach(file => {
 const assetFiles = [
   'assets/css/styles.css',
   'assets/js/main.js',
-  'assets/js/admin.js',
   'assets/images/logo.svg',
   'assets/images/logo-icon.svg',
   'assets/images/depth-diagram.svg',
   'assets/images/sibac-field-operation-1.jpg',
-  'assets/images/sibac-field-operation-2.jpg',
-  'data/inquiries.json',
-  'data/emergency_reports.json'
+  'assets/images/sibac-field-operation-2.jpg'
 ];
 
 assetFiles.forEach(file => {
@@ -128,38 +124,11 @@ async function testServer() {
     assert(health.status === 200, 'GET /api/health returns 200');
     assert(health.body.includes('online'), 'API health status is online');
 
-    // Test Inquiries GET
-    const inqGet = await request('GET', '/api/inquiries');
-    assert(inqGet.status === 200, 'GET /api/inquiries returns 200');
-
-    // Test Inquiries POST
-    const newInqPayload = JSON.stringify({
-      name: 'Automated Test Client',
-      email: 'test@example.com',
-      phone: '+677 7799999',
-      service: 'Land UXO Clearance',
-      location: 'Honiara Test Plot',
-      message: 'Automated test inquiry for SIBAC verification suite.'
-    });
-    const inqPost = await request('POST', '/api/inquiries', newInqPayload);
-    assert(inqPost.status === 201, 'POST /api/inquiries returns 201 Created');
-    assert(inqPost.body.includes('Automated Test Client'), 'New inquiry reflected in response');
-
-    // Test Emergency Reports GET
-    const emergGet = await request('GET', '/api/emergency-reports');
-    assert(emergGet.status === 200, 'GET /api/emergency-reports returns 200');
-
-    // Test Emergency Reports POST
-    const emergPayload = JSON.stringify({
-      location: 'LAT -9.4288, LNG 159.9880, Test Field',
-      reporter_name: 'Test Reporter',
-      reporter_phone: '7788112',
-      description: 'Found suspected mortar casing during test drill.',
-      threat_level: 'High'
-    });
-    const emergPost = await request('POST', '/api/emergency-report', emergPayload);
-    assert(emergPost.status === 201, 'POST /api/emergency-report returns 201 Created');
-    assert(emergPost.body.includes('Test Field'), 'Emergency report reflected in response');
+    // Retired submission endpoints return 404.
+    for (const endpoint of ['/api/inquiries', '/api/emergency-report', '/api/emergency-reports']) {
+      const response = await request('GET', endpoint);
+      assert(response.status === 404, `${endpoint} is removed`);
+    }
 
     // Test Static HTML route
     const indexRes = await request('GET', '/');
@@ -174,8 +143,6 @@ async function testServer() {
     assert(equipRes.status === 200, 'GET /equipment.html returns 200 OK');
     assert(equipRes.body.includes('Ebinger 740'), 'Equipment page includes Ebinger 740');
 
-    const adminRes = await request('GET', '/admin.html');
-    assert(adminRes.status === 200, 'GET /admin.html returns 200 OK');
 
     // Test 404 Handler
     const notFoundRes = await request('GET', '/non-existent-sector');

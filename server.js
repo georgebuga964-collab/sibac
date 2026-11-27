@@ -22,7 +22,7 @@ app.get('/api/health', (req, res) => {
 });
 
 // Serve Static Frontend Website Files
-app.use(express.static(__dirname));
+app.use(express.static(path.join(__dirname, 'public')));
 
 // Custom 404 handler for HTML requests
 app.use((req, res) => {
